@@ -747,6 +747,651 @@ const gnoland_GnoGenesisState = t.struct("gnoland.GnoGenesisState", {
   gasReplayMode: t.field(t.string, { json: "gas_replay_mode", omitEmpty: true }),
 });
 
+const gno_Type = t.interface("gno.Type");
+
+const gno_Value = t.interface("gno.Value");
+
+const gno_TypedValue = t.struct("gno.TypedValue", {
+  t: t.field(gno_Type, { json: "T", omitEmpty: true }),
+  v: t.field(gno_Value, { json: "V", omitEmpty: true }),
+  n: t.field(t.byteArray(8), { json: "N", omitEmpty: true }),
+});
+
+const gno_StringValue = t.string;
+
+const gno_BigintValue = reprs.BigintValue;
+
+const gno_BigdecValue = reprs.BigdecValue;
+
+const gno_PointerValue = t.struct("gno.PointerValue", {
+  tv: t.field(t.pointer(gno_TypedValue), { json: "TV" }),
+  base: t.field(gno_Value, { json: "Base" }),
+  index: t.field(t.int, { json: "Index" }),
+});
+
+const gno_ObjectInfo = t.struct("gno.ObjectInfo", {
+  id: t.field(reprs.ObjectID, { json: "ID" }),
+  hash: t.field(reprs.ValueHash, { json: "Hash", omitEmpty: true }),
+  ownerID: t.field(reprs.ObjectID, { json: "OwnerID", omitEmpty: true }),
+  modTime: t.field(t.uint64, { json: "ModTime" }),
+  refCount: t.field(t.int, { json: "RefCount" }),
+  isEscaped: t.field(t.bool, { json: "IsEscaped", omitEmpty: true }),
+  lastObjectSize: t.field(t.int64, { json: "LastObjectSize" }),
+});
+
+const gno_ArrayValue = t.struct("gno.ArrayValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  list: t.field(t.slice(gno_TypedValue), { json: "List" }),
+  data: t.field(t.bytes, { json: "Data" }),
+});
+
+const gno_SliceValue = t.struct("gno.SliceValue", {
+  base: t.field(gno_Value, { json: "Base" }),
+  offset: t.field(t.int, { json: "Offset" }),
+  length: t.field(t.int, { json: "Length" }),
+  maxcap: t.field(t.int, { json: "Maxcap" }),
+});
+
+const gno_StructValue = t.struct("gno.StructValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  fields: t.field(t.slice(gno_TypedValue), { json: "Fields" }),
+});
+
+const gno_BlockNode = t.interface("gno.BlockNode");
+
+const gno_FuncValue = t.struct("gno.FuncValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  type: t.field(gno_Type, { json: "Type" }),
+  isMethod: t.field(t.bool, { json: "IsMethod" }),
+  isClosure: t.field(t.bool, { json: "IsClosure" }),
+  source: t.field(gno_BlockNode, { json: "Source" }),
+  name: t.field(t.string, { json: "Name" }),
+  parent: t.field(gno_Value, { json: "Parent" }),
+  captures: t.field(t.slice(gno_TypedValue), { json: "Captures", omitEmpty: true }),
+  fileName: t.field(t.string, { json: "FileName" }),
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  nativePkg: t.field(t.string, { json: "NativePkg" }),
+  nativeName: t.field(t.string, { json: "NativeName" }),
+  crossing: t.field(t.bool, { json: "Crossing" }),
+});
+
+const gno_MapListItem = t.struct("gno.MapListItem", {
+  key: t.field(gno_TypedValue, { json: "Key" }),
+  value: t.field(gno_TypedValue, { json: "Value" }),
+});
+
+const gno_MapListImage = t.struct("gno.MapListImage", {
+  list: t.field(t.slice(t.pointer(gno_MapListItem)), { json: "List" }),
+});
+
+const gno_MapValue = t.struct("gno.MapValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  list: t.field(t.pointer(reprs.mapList(gno_MapListImage)), { json: "List" }),
+});
+
+const gno_MapList = reprs.mapList(gno_MapListImage);
+
+const gno_BoundMethodValue = t.struct("gno.BoundMethodValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  func: t.field(t.pointer(gno_FuncValue), { json: "Func" }),
+  receiver: t.field(gno_TypedValue, { json: "Receiver" }),
+  method: t.field(t.string, { json: "Method" }),
+  methodPkg: t.field(t.string, { json: "MethodPkg" }),
+});
+
+const gno_TypeValue = t.struct("gno.TypeValue", {
+  type: t.field(gno_Type, { json: "Type" }),
+});
+
+const gno_PackageValue = t.struct("gno.PackageValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  block: t.field(gno_Value, { json: "Block" }),
+  pkgName: t.field(t.string, { json: "PkgName" }),
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  fNames: t.field(t.slice(t.string), { json: "FNames" }),
+  fBlocks: t.field(t.slice(gno_Value), { json: "FBlocks" }),
+  private: t.field(t.bool, { json: "Private" }),
+});
+
+const gno_Block = t.struct("gno.Block", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  source: t.field(gno_BlockNode, { json: "Source" }),
+  values: t.field(t.slice(gno_TypedValue), { json: "Values" }),
+  parent: t.field(gno_Value, { json: "Parent" }),
+  blank: t.field(gno_TypedValue, { json: "Blank" }),
+});
+
+const gno_RefValue = t.struct("gno.RefValue", {
+  objectID: t.field(reprs.ObjectID, { json: "ObjectID", omitEmpty: true }),
+  pkgPath: t.field(t.string, { json: "PkgPath", omitEmpty: true }),
+  hash: t.field(reprs.ValueHash, { json: "Hash", omitEmpty: true }),
+});
+
+const gno_ExportRefValue = t.struct("gno.ExportRefValue", {
+  objectID: t.field(t.string, { json: "ObjectID" }),
+});
+
+const gno_HeapItemValue = t.struct("gno.HeapItemValue", {
+  objectInfo: t.field(gno_ObjectInfo, { json: "ObjectInfo" }),
+  value: t.field(gno_TypedValue, { json: "Value" }),
+});
+
+const gno_Realm = t.struct("gno.Realm", {
+  id: t.field(reprs.PkgID, { json: "ID" }),
+  path: t.field(t.string, { json: "Path" }),
+  time: t.field(t.uint64, { json: "Time" }),
+  deposit: t.field(t.uint64, { json: "Deposit" }),
+  storage: t.field(t.uint64, { json: "Storage" }),
+});
+
+const gno_ObjectID = reprs.ObjectID;
+
+const gno_ValueHash = reprs.ValueHash;
+
+const gno_Hashlet = t.byteArray(20);
+
+const gno_ValuePath = t.struct("gno.ValuePath", {
+  type: t.field(t.uint8, { json: "Type" }),
+  depth: t.field(t.uint8, { json: "Depth" }),
+  index: t.field(t.uint16, { json: "Index" }),
+  name: t.field(t.string, { json: "Name" }),
+});
+
+const gno_Pos = t.struct("gno.Pos", {
+  line: t.field(t.int, { json: "Line" }),
+  column: t.field(t.int, { json: "Column" }),
+});
+
+const gno_Span = t.struct("gno.Span", {
+  pos: t.field(gno_Pos, { json: "Pos" }),
+  end: t.field(gno_Pos, { json: "End" }),
+  num: t.field(t.int, { json: "Num" }),
+});
+
+const gno_Location = t.struct("gno.Location", {
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  file: t.field(t.string, { json: "File" }),
+  span: t.field(gno_Span, { json: "Span" }),
+});
+
+const gno_Attributes = t.struct("gno.Attributes", {
+  span: t.field(gno_Span, { json: "Span" }),
+  label: t.field(t.string, { json: "Label" }),
+});
+
+const gno_NameExpr = t.struct("gno.NameExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  path: t.field(gno_ValuePath, { json: "Path" }),
+  name: t.field(t.string, { json: "Name" }),
+  type: t.field(t.int, { json: "Type" }),
+});
+
+const gno_BasicLitExpr = t.struct("gno.BasicLitExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  kind: t.field(t.int, { json: "Kind" }),
+  value: t.field(t.string, { json: "Value" }),
+});
+
+const gno_Expr = t.interface("gno.Expr");
+
+const gno_BinaryExpr = t.struct("gno.BinaryExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  left: t.field(gno_Expr, { json: "Left" }),
+  op: t.field(t.int, { json: "Op" }),
+  right: t.field(gno_Expr, { json: "Right" }),
+});
+
+const gno_CallExpr = t.struct("gno.CallExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  func: t.field(gno_Expr, { json: "Func" }),
+  args: t.field(t.slice(gno_Expr), { json: "Args" }),
+  varg: t.field(t.bool, { json: "Varg" }),
+  numArgs: t.field(t.int, { json: "NumArgs" }),
+  withCross: t.field(t.bool, { json: "WithCross" }),
+});
+
+const gno_IndexExpr = t.struct("gno.IndexExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  index: t.field(gno_Expr, { json: "Index" }),
+  hasOK: t.field(t.bool, { json: "HasOK" }),
+});
+
+const gno_SelectorExpr = t.struct("gno.SelectorExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  path: t.field(gno_ValuePath, { json: "Path" }),
+  sel: t.field(t.string, { json: "Sel" }),
+});
+
+const gno_SliceExpr = t.struct("gno.SliceExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  low: t.field(gno_Expr, { json: "Low" }),
+  high: t.field(gno_Expr, { json: "High" }),
+  max: t.field(gno_Expr, { json: "Max" }),
+});
+
+const gno_StarExpr = t.struct("gno.StarExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+});
+
+const gno_RefExpr = t.struct("gno.RefExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+});
+
+const gno_TypeAssertExpr = t.struct("gno.TypeAssertExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  type: t.field(gno_Expr, { json: "Type" }),
+  hasOK: t.field(t.bool, { json: "HasOK" }),
+});
+
+const gno_UnaryExpr = t.struct("gno.UnaryExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  op: t.field(t.int, { json: "Op" }),
+});
+
+const gno_KeyValueExpr = t.struct("gno.KeyValueExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  key: t.field(gno_Expr, { json: "Key" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+});
+
+const gno_CompositeLitExpr = t.struct("gno.CompositeLitExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  type: t.field(gno_Expr, { json: "Type" }),
+  elts: t.field(t.slice(gno_KeyValueExpr), { json: "Elts" }),
+});
+
+const gno_Node = t.interface("gno.Node");
+
+const gno_NameSource = t.struct("gno.NameSource", {
+  nameExpr: t.field(t.pointer(gno_NameExpr), { json: "NameExpr" }),
+  origin: t.field(gno_Node, { json: "Origin" }),
+  type: t.field(t.int, { json: "Type" }),
+  index: t.field(t.int, { json: "Index" }),
+});
+
+const gno_StaticBlock = t.struct("gno.StaticBlock", {
+  block: t.field(gno_Block, { json: "Block" }),
+  location: t.field(gno_Location, { json: "Location" }),
+  types: t.field(t.slice(gno_Type), { json: "Types" }),
+  numNames: t.field(t.uint16, { json: "NumNames" }),
+  names: t.field(t.slice(t.string), { json: "Names" }),
+  nameSources: t.field(t.slice(gno_NameSource), { json: "NameSources" }),
+  heapItems: t.field(t.slice(t.bool), { json: "HeapItems" }),
+  unassignableNames: t.field(t.slice(t.string), { json: "UnassignableNames" }),
+  consts: t.field(t.slice(t.string), { json: "Consts" }),
+  _reserved10: t.reserved(),
+  parent: t.field(gno_BlockNode, { json: "Parent" }),
+});
+
+const gno_FieldTypeExpr = t.struct("gno.FieldTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  nameExpr: t.field(gno_NameExpr, { json: "NameExpr" }),
+  type: t.field(gno_Expr, { json: "Type" }),
+  tag: t.field(gno_Expr, { json: "Tag" }),
+});
+
+const gno_FuncTypeExpr = t.struct("gno.FuncTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  params: t.field(t.slice(gno_FieldTypeExpr), { json: "Params" }),
+  results: t.field(t.slice(gno_FieldTypeExpr), { json: "Results" }),
+});
+
+const gno_Stmt = t.interface("gno.Stmt");
+
+const gno_FuncLitExpr = t.struct("gno.FuncLitExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  type: t.field(gno_FuncTypeExpr, { json: "Type" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+  heapCaptures: t.field(t.slice(gno_NameExpr), { json: "HeapCaptures" }),
+});
+
+const gno_ConstExpr = t.struct("gno.ConstExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  source: t.field(gno_Expr, { json: "Source" }),
+  typedValue: t.field(gno_TypedValue, { json: "TypedValue" }),
+});
+
+const gno_ArrayTypeExpr = t.struct("gno.ArrayTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  len: t.field(gno_Expr, { json: "Len" }),
+  elt: t.field(gno_Expr, { json: "Elt" }),
+});
+
+const gno_SliceTypeExpr = t.struct("gno.SliceTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  elt: t.field(gno_Expr, { json: "Elt" }),
+  vrd: t.field(t.bool, { json: "Vrd" }),
+});
+
+const gno_InterfaceTypeExpr = t.struct("gno.InterfaceTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  methods: t.field(t.slice(gno_FieldTypeExpr), { json: "Methods" }),
+  generic: t.field(t.string, { json: "Generic" }),
+});
+
+const gno_ChanTypeExpr = t.struct("gno.ChanTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  dir: t.field(t.int, { json: "Dir" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+});
+
+const gno_MapTypeExpr = t.struct("gno.MapTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  key: t.field(gno_Expr, { json: "Key" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+});
+
+const gno_StructTypeExpr = t.struct("gno.StructTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  fields: t.field(t.slice(gno_FieldTypeExpr), { json: "Fields" }),
+});
+
+const gno_constTypeExpr = t.struct("gno.constTypeExpr", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  last: t.field(gno_BlockNode, { json: "Last" }),
+  source: t.field(gno_Expr, { json: "Source" }),
+  type: t.field(gno_Type, { json: "Type" }),
+});
+
+const gno_AssignStmt = t.struct("gno.AssignStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  lhs: t.field(t.slice(gno_Expr), { json: "Lhs" }),
+  op: t.field(t.int, { json: "Op" }),
+  rhs: t.field(t.slice(gno_Expr), { json: "Rhs" }),
+});
+
+const gno_BlockStmt = t.struct("gno.BlockStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_BranchStmt = t.struct("gno.BranchStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  op: t.field(t.int, { json: "Op" }),
+  label: t.field(t.string, { json: "Label" }),
+  blockDepth: t.field(t.uint8, { json: "BlockDepth" }),
+  frameDepth: t.field(t.uint8, { json: "FrameDepth" }),
+  bodyIndex: t.field(t.int, { json: "BodyIndex" }),
+});
+
+const gno_DeclStmt = t.struct("gno.DeclStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_DeferStmt = t.struct("gno.DeferStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  call: t.field(gno_CallExpr, { json: "Call" }),
+});
+
+const gno_ExprStmt = t.struct("gno.ExprStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+});
+
+const gno_ForStmt = t.struct("gno.ForStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  init: t.field(gno_Stmt, { json: "Init" }),
+  cond: t.field(gno_Expr, { json: "Cond" }),
+  post: t.field(gno_Stmt, { json: "Post" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_GoStmt = t.struct("gno.GoStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  call: t.field(gno_CallExpr, { json: "Call" }),
+});
+
+const gno_IfCaseStmt = t.struct("gno.IfCaseStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_IfStmt = t.struct("gno.IfStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  init: t.field(gno_Stmt, { json: "Init" }),
+  cond: t.field(gno_Expr, { json: "Cond" }),
+  then: t.field(gno_IfCaseStmt, { json: "Then" }),
+  else: t.field(gno_IfCaseStmt, { json: "Else" }),
+});
+
+const gno_IncDecStmt = t.struct("gno.IncDecStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  op: t.field(t.int, { json: "Op" }),
+});
+
+const gno_RangeStmt = t.struct("gno.RangeStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  key: t.field(gno_Expr, { json: "Key" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+  op: t.field(t.int, { json: "Op" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+  isMap: t.field(t.bool, { json: "IsMap" }),
+  isString: t.field(t.bool, { json: "IsString" }),
+  isArrayPtr: t.field(t.bool, { json: "IsArrayPtr" }),
+});
+
+const gno_ReturnStmt = t.struct("gno.ReturnStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  results: t.field(t.slice(gno_Expr), { json: "Results" }),
+  copyResults: t.field(t.bool, { json: "CopyResults" }),
+});
+
+const gno_SelectCaseStmt = t.struct("gno.SelectCaseStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  comm: t.field(gno_Stmt, { json: "Comm" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_SelectStmt = t.struct("gno.SelectStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  cases: t.field(t.slice(gno_SelectCaseStmt), { json: "Cases" }),
+});
+
+const gno_SendStmt = t.struct("gno.SendStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  chan: t.field(gno_Expr, { json: "Chan" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+});
+
+const gno_SwitchClauseStmt = t.struct("gno.SwitchClauseStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  cases: t.field(t.slice(gno_Expr), { json: "Cases" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_SwitchStmt = t.struct("gno.SwitchStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  init: t.field(gno_Stmt, { json: "Init" }),
+  x: t.field(gno_Expr, { json: "X" }),
+  isTypeSwitch: t.field(t.bool, { json: "IsTypeSwitch" }),
+  clauses: t.field(t.slice(gno_SwitchClauseStmt), { json: "Clauses" }),
+  varName: t.field(t.string, { json: "VarName" }),
+});
+
+const gno_EmptyStmt = t.struct("gno.EmptyStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+});
+
+const gno_bodyStmt = t.struct("gno.bodyStmt", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+  bodyLen: t.field(t.int, { json: "BodyLen" }),
+  nextBodyIndex: t.field(t.int, { json: "NextBodyIndex" }),
+  numOps: t.field(t.int, { json: "NumOps" }),
+  numValues: t.field(t.int, { json: "NumValues" }),
+  numExprs: t.field(t.int, { json: "NumExprs" }),
+  numStmts: t.field(t.int, { json: "NumStmts" }),
+  cond: t.field(gno_Expr, { json: "Cond" }),
+  post: t.field(gno_Stmt, { json: "Post" }),
+  numInit: t.field(t.int, { json: "NumInit" }),
+  active: t.field(gno_Stmt, { json: "Active" }),
+  key: t.field(gno_Expr, { json: "Key" }),
+  value: t.field(gno_Expr, { json: "Value" }),
+  op: t.field(t.int, { json: "Op" }),
+  listLen: t.field(t.int, { json: "ListLen" }),
+  listIndex: t.field(t.int, { json: "ListIndex" }),
+  nextItem: t.field(t.pointer(gno_MapListItem), { json: "NextItem" }),
+  strLen: t.field(t.int, { json: "StrLen" }),
+  strIndex: t.field(t.int, { json: "StrIndex" }),
+  nextRune: t.field(t.int32, { json: "NextRune" }),
+});
+
+const gno_FuncDecl = t.struct("gno.FuncDecl", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  nameExpr: t.field(gno_NameExpr, { json: "NameExpr" }),
+  isMethod: t.field(t.bool, { json: "IsMethod" }),
+  recv: t.field(gno_FieldTypeExpr, { json: "Recv" }),
+  type: t.field(gno_FuncTypeExpr, { json: "Type" }),
+  body: t.field(t.slice(gno_Stmt), { json: "Body" }),
+});
+
+const gno_ImportDecl = t.struct("gno.ImportDecl", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  nameExpr: t.field(gno_NameExpr, { json: "NameExpr" }),
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+});
+
+const gno_ValueDecl = t.struct("gno.ValueDecl", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  nameExprs: t.field(t.slice(gno_NameExpr), { json: "NameExprs" }),
+  type: t.field(gno_Expr, { json: "Type" }),
+  values: t.field(t.slice(gno_Expr), { json: "Values" }),
+  const: t.field(t.bool, { json: "Const" }),
+});
+
+const gno_TypeDecl = t.struct("gno.TypeDecl", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  nameExpr: t.field(gno_NameExpr, { json: "NameExpr" }),
+  type: t.field(gno_Expr, { json: "Type" }),
+  isAlias: t.field(t.bool, { json: "IsAlias" }),
+});
+
+const gno_Decl = t.interface("gno.Decl");
+
+const gno_FileNode = t.struct("gno.FileNode", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  fileName: t.field(t.string, { json: "FileName" }),
+  pkgName: t.field(t.string, { json: "PkgName" }),
+  decls: t.field(t.slice(gno_Decl), { json: "Decls" }),
+});
+
+const gno_FileSet = t.struct("gno.FileSet", {
+  files: t.field(t.slice(t.pointer(gno_FileNode)), { json: "Files" }),
+});
+
+const gno_PackageNode = t.struct("gno.PackageNode", {
+  attributes: t.field(gno_Attributes, { json: "Attributes" }),
+  staticBlock: t.field(gno_StaticBlock, { json: "StaticBlock" }),
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  pkgName: t.field(t.string, { json: "PkgName" }),
+  fileSet: t.field(t.pointer(gno_FileSet), { json: "FileSet" }),
+});
+
+const gno_RefNode = t.struct("gno.RefNode", {
+  location: t.field(gno_Location, { json: "Location" }),
+  blockNode: t.field(gno_BlockNode, { json: "BlockNode" }),
+});
+
+const gno_PrimitiveType = t.int;
+
+const gno_PointerType = t.struct("gno.PointerType", {
+  elt: t.field(gno_Type, { json: "Elt" }),
+});
+
+const gno_ArrayType = t.struct("gno.ArrayType", {
+  len: t.field(t.int, { json: "Len" }),
+  elt: t.field(gno_Type, { json: "Elt" }),
+  vrd: t.field(t.bool, { json: "Vrd" }),
+});
+
+const gno_SliceType = t.struct("gno.SliceType", {
+  elt: t.field(gno_Type, { json: "Elt" }),
+  vrd: t.field(t.bool, { json: "Vrd" }),
+});
+
+const gno_FieldType = t.struct("gno.FieldType", {
+  name: t.field(t.string, { json: "Name" }),
+  type: t.field(gno_Type, { json: "Type" }),
+  embedded: t.field(t.bool, { json: "Embedded" }),
+  tag: t.field(t.string, { json: "Tag" }),
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+});
+
+const gno_StructType = t.struct("gno.StructType", {
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  fields: t.field(t.slice(gno_FieldType), { json: "Fields" }),
+});
+
+const gno_FuncType = t.struct("gno.FuncType", {
+  params: t.field(t.slice(gno_FieldType), { json: "Params" }),
+  results: t.field(t.slice(gno_FieldType), { json: "Results" }),
+});
+
+const gno_MapType = t.struct("gno.MapType", {
+  key: t.field(gno_Type, { json: "Key" }),
+  value: t.field(gno_Type, { json: "Value" }),
+});
+
+const gno_InterfaceType = t.struct("gno.InterfaceType", {
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  methods: t.field(t.slice(gno_FieldType), { json: "Methods" }),
+  generic: t.field(t.string, { json: "Generic" }),
+});
+
+const gno_TypeType = t.struct("gno.TypeType", {});
+
+const gno_DeclaredType = t.struct("gno.DeclaredType", {
+  pkgPath: t.field(t.string, { json: "PkgPath" }),
+  name: t.field(t.string, { json: "Name" }),
+  parentLoc: t.field(gno_Location, { json: "ParentLoc" }),
+  base: t.field(gno_Type, { json: "Base" }),
+  methods: t.field(t.slice(gno_TypedValue), { json: "Methods" }),
+});
+
+const gno_PackageType = t.struct("gno.PackageType", {});
+
+const gno_ChanType = t.struct("gno.ChanType", {
+  dir: t.field(t.int, { json: "Dir" }),
+  elt: t.field(gno_Type, { json: "Elt" }),
+});
+
+const gno_blockType = t.struct("gno.blockType", {});
+
+const gno_tupleType = t.struct("gno.tupleType", {
+  elts: t.field(t.slice(gno_Type), { json: "Elts" }),
+});
+
+const gno_RefType = t.struct("gno.RefType", {
+  id: t.field(t.string, { json: "ID" }),
+});
+
+const gno_heapItemType = t.struct("gno.heapItemType", {});
+
+const gno_MemPackageType = t.string;
+
+const gno_MemPackageFilter = t.string;
+
 export const bitarray = {
   BitArray: bitarray_BitArray,
 };
@@ -942,11 +1587,124 @@ export const gnoland = {
   TxWithMetadata: gnoland_TxWithMetadata,
 };
 
+export const gno = {
+  ArrayType: gno_ArrayType,
+  ArrayTypeExpr: gno_ArrayTypeExpr,
+  ArrayValue: gno_ArrayValue,
+  AssignStmt: gno_AssignStmt,
+  Attributes: gno_Attributes,
+  BasicLitExpr: gno_BasicLitExpr,
+  BigdecValue: gno_BigdecValue,
+  BigintValue: gno_BigintValue,
+  BinaryExpr: gno_BinaryExpr,
+  Block: gno_Block,
+  BlockNode: gno_BlockNode,
+  BlockStmt: gno_BlockStmt,
+  BoundMethodValue: gno_BoundMethodValue,
+  BranchStmt: gno_BranchStmt,
+  CallExpr: gno_CallExpr,
+  ChanType: gno_ChanType,
+  ChanTypeExpr: gno_ChanTypeExpr,
+  CompositeLitExpr: gno_CompositeLitExpr,
+  ConstExpr: gno_ConstExpr,
+  Decl: gno_Decl,
+  DeclStmt: gno_DeclStmt,
+  DeclaredType: gno_DeclaredType,
+  DeferStmt: gno_DeferStmt,
+  EmptyStmt: gno_EmptyStmt,
+  ExportRefValue: gno_ExportRefValue,
+  Expr: gno_Expr,
+  ExprStmt: gno_ExprStmt,
+  FieldType: gno_FieldType,
+  FieldTypeExpr: gno_FieldTypeExpr,
+  FileNode: gno_FileNode,
+  FileSet: gno_FileSet,
+  ForStmt: gno_ForStmt,
+  FuncDecl: gno_FuncDecl,
+  FuncLitExpr: gno_FuncLitExpr,
+  FuncType: gno_FuncType,
+  FuncTypeExpr: gno_FuncTypeExpr,
+  FuncValue: gno_FuncValue,
+  GoStmt: gno_GoStmt,
+  Hashlet: gno_Hashlet,
+  HeapItemValue: gno_HeapItemValue,
+  IfCaseStmt: gno_IfCaseStmt,
+  IfStmt: gno_IfStmt,
+  ImportDecl: gno_ImportDecl,
+  IncDecStmt: gno_IncDecStmt,
+  IndexExpr: gno_IndexExpr,
+  InterfaceType: gno_InterfaceType,
+  InterfaceTypeExpr: gno_InterfaceTypeExpr,
+  KeyValueExpr: gno_KeyValueExpr,
+  Location: gno_Location,
+  MapList: gno_MapList,
+  MapListImage: gno_MapListImage,
+  MapListItem: gno_MapListItem,
+  MapType: gno_MapType,
+  MapTypeExpr: gno_MapTypeExpr,
+  MapValue: gno_MapValue,
+  MemPackageFilter: gno_MemPackageFilter,
+  MemPackageType: gno_MemPackageType,
+  NameExpr: gno_NameExpr,
+  NameSource: gno_NameSource,
+  Node: gno_Node,
+  ObjectID: gno_ObjectID,
+  ObjectInfo: gno_ObjectInfo,
+  PackageNode: gno_PackageNode,
+  PackageType: gno_PackageType,
+  PackageValue: gno_PackageValue,
+  PointerType: gno_PointerType,
+  PointerValue: gno_PointerValue,
+  Pos: gno_Pos,
+  PrimitiveType: gno_PrimitiveType,
+  RangeStmt: gno_RangeStmt,
+  Realm: gno_Realm,
+  RefExpr: gno_RefExpr,
+  RefNode: gno_RefNode,
+  RefType: gno_RefType,
+  RefValue: gno_RefValue,
+  ReturnStmt: gno_ReturnStmt,
+  SelectCaseStmt: gno_SelectCaseStmt,
+  SelectStmt: gno_SelectStmt,
+  SelectorExpr: gno_SelectorExpr,
+  SendStmt: gno_SendStmt,
+  SliceExpr: gno_SliceExpr,
+  SliceType: gno_SliceType,
+  SliceTypeExpr: gno_SliceTypeExpr,
+  SliceValue: gno_SliceValue,
+  Span: gno_Span,
+  StarExpr: gno_StarExpr,
+  StaticBlock: gno_StaticBlock,
+  Stmt: gno_Stmt,
+  StringValue: gno_StringValue,
+  StructType: gno_StructType,
+  StructTypeExpr: gno_StructTypeExpr,
+  StructValue: gno_StructValue,
+  SwitchClauseStmt: gno_SwitchClauseStmt,
+  SwitchStmt: gno_SwitchStmt,
+  Type: gno_Type,
+  TypeAssertExpr: gno_TypeAssertExpr,
+  TypeDecl: gno_TypeDecl,
+  TypeType: gno_TypeType,
+  TypeValue: gno_TypeValue,
+  TypedValue: gno_TypedValue,
+  UnaryExpr: gno_UnaryExpr,
+  Value: gno_Value,
+  ValueDecl: gno_ValueDecl,
+  ValueHash: gno_ValueHash,
+  ValuePath: gno_ValuePath,
+  blockType: gno_blockType,
+  bodyStmt: gno_bodyStmt,
+  constTypeExpr: gno_constTypeExpr,
+  heapItemType: gno_heapItemType,
+  tupleType: gno_tupleType,
+};
+
 export const crypto = {
   PubKey: crypto_PubKey,
 };
 
-/** Registers every tm2 and gno.land concrete type under its Go type URL. */
+/** Registers every tm2, gno.land and gnovm concrete type under its Go type URL. */
 export function registerGnoTypes(cdc: Codec): Codec {
   return cdc
     .declareInterface(crypto_PubKey)
@@ -954,6 +1712,13 @@ export function registerGnoTypes(cdc: Codec): Codec {
     .declareInterface(abci_Error)
     .declareInterface(abci_Event)
     .declareInterface(std_Msg)
+    .declareInterface(gno_Type)
+    .declareInterface(gno_Value)
+    .declareInterface(gno_BlockNode)
+    .declareInterface(gno_Expr)
+    .declareInterface(gno_Node)
+    .declareInterface(gno_Stmt)
+    .declareInterface(gno_Decl)
     .register("/tm.BitArray", bitarray_BitArray)
     .register("/tm.ProofOp", merkle_ProofOp)
     .register("/tm.Proof", merkle_Proof)
@@ -1099,5 +1864,107 @@ export function registerGnoTypes(cdc: Codec): Codec {
     .register("/gno.GenesisState", gnoland_GnoGenesisState)
     .register("/gno.TxWithMetadata", gnoland_TxWithMetadata)
     .register("/gno.GnoTxMetadata", gnoland_GnoTxMetadata)
-    .register("/gno.SignerAccountInfo", gnoland_SignerAccountInfo);
+    .register("/gno.SignerAccountInfo", gnoland_SignerAccountInfo)
+    .register("/gno.TypedValue", gno_TypedValue)
+    .register("/gno.StringValue", gno_StringValue, [gno_Value])
+    .register("/gno.BigintValue", gno_BigintValue, [gno_Value])
+    .register("/gno.BigdecValue", gno_BigdecValue, [gno_Value])
+    .register("/gno.PointerValue", gno_PointerValue, [gno_Value])
+    .register("/gno.ArrayValue", gno_ArrayValue, [gno_Value])
+    .register("/gno.SliceValue", gno_SliceValue, [gno_Value])
+    .register("/gno.StructValue", gno_StructValue, [gno_Value])
+    .register("/gno.FuncValue", gno_FuncValue, [gno_Value])
+    .register("/gno.MapValue", gno_MapValue, [gno_Value])
+    .register("/gno.MapList", gno_MapList)
+    .register("/gno.MapListItem", gno_MapListItem)
+    .register("/gno.BoundMethodValue", gno_BoundMethodValue, [gno_Value])
+    .register("/gno.TypeValue", gno_TypeValue, [gno_Value])
+    .register("/gno.PackageValue", gno_PackageValue, [gno_Value])
+    .register("/gno.Block", gno_Block, [gno_Value])
+    .register("/gno.RefValue", gno_RefValue, [gno_Value])
+    .register("/gno.ExportRefValue", gno_ExportRefValue, [gno_Value])
+    .register("/gno.HeapItemValue", gno_HeapItemValue, [gno_Value])
+    .register("/gno.Realm", gno_Realm)
+    .register("/gno.ObjectID", gno_ObjectID)
+    .register("/gno.ObjectInfo", gno_ObjectInfo)
+    .register("/gno.ValueHash", gno_ValueHash)
+    .register("/gno.Hashlet", gno_Hashlet)
+    .register("/gno.ValuePath", gno_ValuePath)
+    .register("/gno.Location", gno_Location)
+    .register("/gno.Attributes", gno_Attributes)
+    .register("/gno.NameExpr", gno_NameExpr)
+    .register("/gno.BasicLitExpr", gno_BasicLitExpr)
+    .register("/gno.BinaryExpr", gno_BinaryExpr)
+    .register("/gno.CallExpr", gno_CallExpr)
+    .register("/gno.IndexExpr", gno_IndexExpr)
+    .register("/gno.SelectorExpr", gno_SelectorExpr)
+    .register("/gno.SliceExpr", gno_SliceExpr)
+    .register("/gno.StarExpr", gno_StarExpr)
+    .register("/gno.RefExpr", gno_RefExpr)
+    .register("/gno.TypeAssertExpr", gno_TypeAssertExpr)
+    .register("/gno.UnaryExpr", gno_UnaryExpr)
+    .register("/gno.CompositeLitExpr", gno_CompositeLitExpr)
+    .register("/gno.KeyValueExpr", gno_KeyValueExpr)
+    .register("/gno.FuncLitExpr", gno_FuncLitExpr)
+    .register("/gno.ConstExpr", gno_ConstExpr)
+    .register("/gno.FieldTypeExpr", gno_FieldTypeExpr)
+    .register("/gno.ArrayTypeExpr", gno_ArrayTypeExpr)
+    .register("/gno.SliceTypeExpr", gno_SliceTypeExpr)
+    .register("/gno.InterfaceTypeExpr", gno_InterfaceTypeExpr)
+    .register("/gno.ChanTypeExpr", gno_ChanTypeExpr)
+    .register("/gno.FuncTypeExpr", gno_FuncTypeExpr)
+    .register("/gno.MapTypeExpr", gno_MapTypeExpr)
+    .register("/gno.StructTypeExpr", gno_StructTypeExpr)
+    .register("/gno.constTypeExpr", gno_constTypeExpr)
+    .register("/gno.AssignStmt", gno_AssignStmt)
+    .register("/gno.BlockStmt", gno_BlockStmt)
+    .register("/gno.BranchStmt", gno_BranchStmt)
+    .register("/gno.DeclStmt", gno_DeclStmt)
+    .register("/gno.DeferStmt", gno_DeferStmt)
+    .register("/gno.ExprStmt", gno_ExprStmt)
+    .register("/gno.ForStmt", gno_ForStmt)
+    .register("/gno.GoStmt", gno_GoStmt)
+    .register("/gno.IfStmt", gno_IfStmt)
+    .register("/gno.IfCaseStmt", gno_IfCaseStmt)
+    .register("/gno.IncDecStmt", gno_IncDecStmt)
+    .register("/gno.RangeStmt", gno_RangeStmt)
+    .register("/gno.ReturnStmt", gno_ReturnStmt)
+    .register("/gno.SelectStmt", gno_SelectStmt)
+    .register("/gno.SelectCaseStmt", gno_SelectCaseStmt)
+    .register("/gno.SendStmt", gno_SendStmt)
+    .register("/gno.SwitchStmt", gno_SwitchStmt)
+    .register("/gno.SwitchClauseStmt", gno_SwitchClauseStmt)
+    .register("/gno.EmptyStmt", gno_EmptyStmt)
+    .register("/gno.bodyStmt", gno_bodyStmt)
+    .register("/gno.FuncDecl", gno_FuncDecl)
+    .register("/gno.ImportDecl", gno_ImportDecl)
+    .register("/gno.ValueDecl", gno_ValueDecl)
+    .register("/gno.TypeDecl", gno_TypeDecl)
+    .register("/gno.StaticBlock", gno_StaticBlock)
+    .register("/gno.FileSet", gno_FileSet)
+    .register("/gno.FileNode", gno_FileNode)
+    .register("/gno.PackageNode", gno_PackageNode)
+    .register("/gno.RefNode", gno_RefNode, [gno_BlockNode, gno_Node])
+    .register("/gno.NameSource", gno_NameSource)
+    .register("/gno.Pos", gno_Pos)
+    .register("/gno.Span", gno_Span)
+    .register("/gno.PrimitiveType", gno_PrimitiveType, [gno_Type])
+    .register("/gno.PointerType", gno_PointerType, [gno_Type])
+    .register("/gno.ArrayType", gno_ArrayType, [gno_Type])
+    .register("/gno.SliceType", gno_SliceType, [gno_Type])
+    .register("/gno.StructType", gno_StructType, [gno_Type])
+    .register("/gno.FieldType", gno_FieldType, [gno_Type])
+    .register("/gno.FuncType", gno_FuncType, [gno_Type])
+    .register("/gno.MapType", gno_MapType, [gno_Type])
+    .register("/gno.InterfaceType", gno_InterfaceType, [gno_Type])
+    .register("/gno.TypeType", gno_TypeType, [gno_Type])
+    .register("/gno.DeclaredType", gno_DeclaredType, [gno_Type])
+    .register("/gno.PackageType", gno_PackageType, [gno_Type])
+    .register("/gno.ChanType", gno_ChanType, [gno_Type])
+    .register("/gno.blockType", gno_blockType, [gno_Type])
+    .register("/gno.tupleType", gno_tupleType, [gno_Type])
+    .register("/gno.RefType", gno_RefType, [gno_Type])
+    .register("/gno.heapItemType", gno_heapItemType, [gno_Type])
+    .register("/gno.MemPackageType", gno_MemPackageType)
+    .register("/gno.MemPackageFilter", gno_MemPackageFilter);
 }

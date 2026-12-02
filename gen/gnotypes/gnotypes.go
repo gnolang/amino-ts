@@ -1,10 +1,11 @@
-// Package gnotypes lists the tm2 and gno.land amino packages whose types
+// Package gnotypes lists the tm2, gno.land and gnovm amino packages whose types
 // amino-ts ships under @gnolang/amino-ts/gno.
 package gnotypes
 
 import (
 	"github.com/gnolang/gno/gno.land/pkg/gnoland"
 	"github.com/gnolang/gno/gno.land/pkg/sdk/vm"
+	"github.com/gnolang/gno/gnovm/pkg/gnolang"
 	"github.com/gnolang/gno/gnovm/stdlibs/chain"
 	abci "github.com/gnolang/gno/tm2/pkg/bft/abci/types"
 	bft "github.com/gnolang/gno/tm2/pkg/bft/types"
@@ -28,7 +29,7 @@ type Namespace struct {
 	Package *amino.Package
 }
 
-// Namespaces in dependency order.
+// Namespaces in dependency order. The gnovm comes last: nothing above refers to it.
 var Namespaces = []Namespace{
 	{"bitarray", bitarray.Package},
 	{"merkle", merkle.Package},
@@ -45,6 +46,7 @@ var Namespaces = []Namespace{
 	{"chain", chain.Package},
 	{"vm", vm.Package},
 	{"gnoland", gnoland.Package},
+	{"gno", gnolang.Package},
 }
 
 // Excluded types: test mocks, private keys, and consensus-internal state.

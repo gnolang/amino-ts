@@ -60,12 +60,12 @@ cdc.marshalJSONAny({ typeUrl: "/bank.MsgSend", value: msg });
 // '{"@type":"/bank.MsgSend","from_address":"g1...",...}'
 ```
 
-## gno.land and tm2 types
+## gno.land, tm2 and gnovm types
 
-`@gnolang/amino-ts/gno` ships schemas for every amino type of tm2 and gno.land:
-transactions and messages, accounts, blocks, headers, commits, votes,
-validators, evidence, ABCI requests and responses, events, Merkle proofs and
-genesis state. They are generated from go-amino's own type information
+`@gnolang/amino-ts/gno` ships schemas for every amino type of tm2, gno.land
+and the gnovm: transactions and messages, accounts, blocks, headers, commits,
+votes, validators, evidence, ABCI requests and responses, events, Merkle proofs,
+genesis state, and the values, types and nodes a realm stores. They are generated from go-amino's own type information
 (`pnpm schemas`), so field order, tags and type URLs match the Go code.
 
 ```ts
@@ -107,7 +107,8 @@ const result = cdc.unmarshal(abci.ResponseDeliverTx, resultBytes);
 
 Namespaces follow the Go packages: `std`, `bank`, `vm`, `auth`, `params`,
 `gnoland`, `chain` (gno event types), `bft` (tm2/pkg/bft/types), `abci`,
-`sdk`, `merkle`, `bitarray`, `crypto`, `secp256k1`, `ed25519` and `multisig`.
+`sdk`, `merkle`, `bitarray`, `crypto`, `secp256k1`, `ed25519`, `multisig` and
+`gno` (gnovm/pkg/gnolang, whose amino package is named `gno`).
 Field names are the Go names in lowerCamelCase (`ChainID` becomes `chainID`).
 The JSON keys are unchanged.
 
@@ -121,6 +122,11 @@ work with:
 | `std.Coins` | `Coin[]` | `parseCoins`, `formatCoins` (same validation and sorting as Go) |
 | `params.Param` | `{ key, type, value }` | `parseParam`, `formatParam` |
 | `gnoland.Balance` | `{ address, amount, vesting }` | `parseBalance`, `formatBalance` |
+| `gnolang.BigintValue` | `bigint` (`null` for Go's nil) | |
+| `gnolang.BigdecValue` | `{ form: "rat", num, den }` or `{ form: "float", neg, mant, exp, inf? }` | `parseBigdec`, `formatBigdec` |
+| `gnolang.ObjectID` | `{ pkgID: Uint8Array, newTime: bigint }` | `parseObjectID`, `formatObjectID` |
+| `gnolang.ValueHash`, `gnolang.PkgID` | `Uint8Array` (20 bytes) | |
+| `gnolang.MapList` | `{ list: MapListItem[] }` | |
 
 `gnoCodec()` also records which interfaces each type implements, so placing a
 non-message in `std.Tx.msgs` fails, as it does in Go. Extra types can be added
@@ -240,6 +246,16 @@ Go, type URLs are matched on the part after the last `/`.
   Unix epoch as its "empty" time. Decoders return year-1 timestamps wherever
   Go would (empty `Any` values, fields of absent nested structs), so that
   re-encoding stays identical.
+- **gnovm values.** What a realm stores decodes as Go holds it: a
+  `gno.TypedValue` has a type `t`, a value `v` and the 8 bytes `n` of a
+  primitive, and the objects it points to are `gno.RefValue`s to fetch
+  separately. A float-form `BigdecValue` is rounded to 512 bits exactly as
+  `big.ParseFloat` does.
+- **gnovm nodes.** Go registers the AST nodes (`gno.NameExpr`, `gno.IfStmt`
+  and the like) by value, but only their pointers implement `Expr`, `Stmt` and
+  `Decl`. So Go cannot decode a node that holds another one through such an
+  interface, and neither can this library, which does not encode one either.
+  Each node type works on its own.
 - go-amino cannot encode a struct field whose repr type is a list of structs
   (it panics), so this library refuses to encode one too.
 
@@ -258,7 +274,8 @@ pnpm fixtures      # regenerate testdata/*.json from go-amino
 
 - `gen/schemagen` generates `src/gno/types.gen.ts` for the packages listed in
   `gen/gnotypes`. Go types with `MarshalAmino` map to the hand-written
-  schemas in `src/gno/reprs.ts`.
+  schemas in `src/gno/reprs.ts`. A new one stops the generator until it has a
+  schema there.
 - `gen` itself fuzzes values with go-amino, records every encode and decode
   path, and writes the fixtures.
   - `testdata/fixtures.json` covers every amino feature through the types in

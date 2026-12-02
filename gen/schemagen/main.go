@@ -1,5 +1,5 @@
 // Command schemagen writes src/gno/types.gen.ts: amino-ts schemas for the
-// tm2 and gno.land types listed in gen/gnotypes, derived from go-amino's own
+// tm2, gno.land and gnovm types listed in gen/gnotypes, derived from go-amino's own
 // type information so they cannot drift from the Go declarations.
 //
 // Usage: go run ./schemagen <output file>
@@ -20,11 +20,22 @@ import (
 
 // reprs maps Go types with MarshalAmino to hand-written schemas in src/gno/reprs.ts.
 var reprs = map[string]string{
-	"github.com/gnolang/gno/tm2/pkg/crypto.Address":       "reprs.Address",
-	"github.com/gnolang/gno/tm2/pkg/std.Coin":             "reprs.Coin",
-	"github.com/gnolang/gno/tm2/pkg/std.Coins":            "reprs.Coins",
-	"github.com/gnolang/gno/tm2/pkg/sdk/params.Param":     "reprs.Param",
-	"github.com/gnolang/gno/gno.land/pkg/gnoland.Balance": "reprs.Balance",
+	"github.com/gnolang/gno/tm2/pkg/crypto.Address":        "reprs.Address",
+	"github.com/gnolang/gno/tm2/pkg/std.Coin":              "reprs.Coin",
+	"github.com/gnolang/gno/tm2/pkg/std.Coins":             "reprs.Coins",
+	"github.com/gnolang/gno/tm2/pkg/sdk/params.Param":      "reprs.Param",
+	"github.com/gnolang/gno/gno.land/pkg/gnoland.Balance":  "reprs.Balance",
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.BigintValue": "reprs.BigintValue",
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.BigdecValue": "reprs.BigdecValue",
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.ValueHash":   "reprs.ValueHash",
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.PkgID":       "reprs.PkgID",
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.ObjectID":    "reprs.ObjectID",
+}
+
+// reprFuncs maps Go types whose MarshalAmino returns a struct to a function in
+// src/gno/reprs.ts that wraps the generated schema of that struct.
+var reprFuncs = map[string]string{
+	"github.com/gnolang/gno/gnovm/pkg/gnolang.MapList": "reprs.mapList",
 }
 
 var (
@@ -96,6 +107,9 @@ func (g *gen) expr(rt reflect.Type) string {
 	if info.IsAminoMarshaler {
 		key := rt.PkgPath() + "." + rt.Name()
 		r, ok := reprs[key]
+		if fn, isFn := reprFuncs[key]; isFn {
+			return fmt.Sprintf("%s(%s)", fn, g.expr(info.ReprType.Type))
+		}
 		if !ok {
 			panic(fmt.Sprintf("no hand-written repr for %s (MarshalAmino to %v)", key, info.ReprType.Type))
 		}
@@ -287,7 +301,7 @@ import * as reprs from "./reprs";
 		}
 		b.WriteString("};\n\n")
 	}
-	b.WriteString("/** Registers every tm2 and gno.land concrete type under its Go type URL. */\n")
+	b.WriteString("/** Registers every tm2, gno.land and gnovm concrete type under its Go type URL. */\n")
 	b.WriteString("export function registerGnoTypes(cdc: Codec): Codec {\n  return cdc")
 	for _, it := range g.ifaces {
 		fmt.Fprintf(&b, "\n    .declareInterface(%s)", g.vars[it])
