@@ -1,8 +1,9 @@
 /**
- * @gnolang/amino-ts/gno: schemas for every amino type of tm2 and gno.land
- * (transactions and messages, accounts, blocks, votes, validators, ABCI
- * results, events, genesis), generated from the Go type information, plus
- * helpers for addresses, coins and sign bytes.
+ * @gnolang/amino-ts/gno: schemas for every amino type of tm2, gno.land and
+ * the gnovm (transactions and messages, accounts, blocks, votes, validators,
+ * ABCI results, events, genesis, and the values, types and nodes a realm
+ * stores), generated from the Go type information, plus helpers for addresses,
+ * coins and sign bytes.
  */
 
 import {
@@ -18,22 +19,35 @@ export {
   bech32Encode,
 } from "./bech32";
 export {
+  type BigFloatValue,
+  formatBigFloat,
+  parseBigFloat,
+} from "./bigfloat";
+export {
   ADDRESS_PREFIX,
   ADDRESS_SIZE,
   addressFromBech32,
   addressToBech32,
   type BalanceValue,
+  BIGDEC_FLOAT_PREC,
+  type BigdecValue,
   type CoinValue,
   formatBalance,
+  formatBigdec,
   formatCoin,
   formatCoins,
+  formatObjectID,
   formatParam,
+  HASH_SIZE,
   MAX_COINS_COUNT,
   MAX_DENOM_LENGTH,
+  type ObjectIDValue,
   type ParamValue,
   parseBalance,
+  parseBigdec,
   parseCoin,
   parseCoins,
+  parseObjectID,
   parseParam,
   validateDenom,
   type VestingScheduleValue,
@@ -52,6 +66,7 @@ export {
   chain,
   crypto,
   ed25519,
+  gno,
   gnoland,
   merkle,
   multisig,
@@ -63,7 +78,7 @@ export {
   vm,
 } from "./types.gen";
 
-/** A codec with every tm2 and gno.land type registered under its Go type URL. */
+/** A codec with every tm2, gno.land and gnovm type registered under its Go type URL. */
 export function gnoCodec(options?: CodecOptions): Codec {
   return registerGnoTypes(new Codec(options));
 }

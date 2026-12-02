@@ -6,6 +6,7 @@
 package main
 
 import (
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -14,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"time"
 
 	fuzz "github.com/google/gofuzz"
@@ -474,6 +476,16 @@ func handpickedDecodes() []Decode {
 	bin("Interfaces", &Interfaces{}, "0a0412020801")                               // Any value first
 	bin("Interfaces", &Interfaces{}, "0a110a0d2f67656e2e436f6e637265746541120008") // trailing bytes
 	bin("Interfaces", &Interfaces{}, "0a0d0a0b2f67656e2e0a436f6e63")               // non-ascii type url
+	// A type URL is matched on the name after its last slash, whatever comes
+	// before, and Go writes the registered URL back.
+	one := Interfaces{One: ConcreteA{X: 7, Y: "y"}}
+	oneValue, _ := amino.Marshal(one.One)
+	oneJSON, _ := amino.MarshalJSON(one)
+	for _, url := range typeURLAliases("gen.ConcreteA") {
+		bin("Interfaces", &Interfaces{}, hex.EncodeToString(lenPrefixed(1, anyBytes(url, oneValue))))
+		quoted, _ := json.Marshal(url)
+		js("Interfaces", &Interfaces{}, strings.Replace(string(oneJSON), `"/gen.ConcreteA"`, string(quoted), 1))
+	}
 	bin("IntDef", new(IntDef), "")
 	bin("IntDef", new(IntDef), "0801")
 	bin("IntDef", new(IntDef), "1001")
@@ -579,4 +591,30 @@ func handpickedDecodes() []Decode {
 	js("String", new(string), `"a`)
 	js("String", new(string), "\"a\tb\"")
 	return ds
+}
+
+// typeURLAliases returns type URLs that do or might resolve to the type with
+// the given full name.
+func typeURLAliases(fullname string) []string {
+	return []string{
+		"/" + fullname, "/example.com/" + fullname, "example.com/" + fullname, fullname, "//" + fullname,
+		"/a/b/c/" + fullname, "https://example.com/" + fullname, "type.googleapis.com/" + fullname,
+		"/" + fullname + "/", "/" + fullname + "?x", "/" + strings.ToUpper(fullname), "/x" + fullname, "/ " + fullname,
+		"/example.com/gen.Nope", "/example.com/", "/", "",
+	}
+}
+
+// lenPrefixed encodes a length-delimited field.
+func lenPrefixed(field int, bz []byte) []byte {
+	out := binary.AppendUvarint([]byte{byte(field<<3 | 2)}, uint64(len(bz)))
+	return append(out, bz...)
+}
+
+// anyBytes encodes an Any by hand, so the type URL can be one Go never writes.
+func anyBytes(url string, value []byte) []byte {
+	out := lenPrefixed(1, []byte(url))
+	if len(value) > 0 {
+		out = append(out, lenPrefixed(2, value)...)
+	}
+	return out
 }

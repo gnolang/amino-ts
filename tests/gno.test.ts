@@ -1,4 +1,4 @@
-/** Differential tests of every tm2 and gno.land type shipped in @gnolang/amino-ts/gno. */
+/** Differential tests of every tm2, gno.land and gnovm type shipped in @gnolang/amino-ts/gno. */
 
 import {
   gnoCodec,

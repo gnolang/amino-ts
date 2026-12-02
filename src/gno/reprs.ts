@@ -1,5 +1,5 @@
 /**
- * The tm2 and gno.land types that implement MarshalAmino. Each converts to and
+ * The tm2, gno.land and gnovm types that implement MarshalAmino. Each converts to and
  * from its string form exactly as the Go methods do, including the same
  * validation, so decoding accepts and rejects the same input as a gno node.
  */
@@ -16,6 +16,8 @@ import {
   INT64_MIN,
 } from "../numbers";
 import {
+  type AminoType,
+  type Infer,
   t,
 } from "../types";
 import {
@@ -25,6 +27,11 @@ import {
   bech32Decode,
   bech32Encode,
 } from "./bech32";
+import {
+  type BigFloatValue,
+  formatBigFloat,
+  parseBigFloat,
+} from "./bigfloat";
 
 // ----------------------------------------
 // Go strconv / strings helpers
@@ -382,3 +389,203 @@ export const Balance = t.repr(t.string, formatBalance, parseBalance, {
     vesting: null,
   }),
 });
+
+// ----------------------------------------
+// gnovm: BigintValue, BigdecValue
+
+// Go's integer syntax with base 0: a base prefix, or a leading 0 for octal, and
+// `_` between digits.
+const GO_INT_RE = /^[+-]?(?:0[bB](?:_?[01])+|0[oO](?:_?[0-7])+|0[xX](?:_?[0-9a-fA-F])+|0(?:_?[0-7])*|[1-9](?:_?[0-9])*)$/;
+
+/** Go `big.Int.SetString(s, 0)`. */
+function parseGoInt(s: string, what: string): bigint {
+  if (!GO_INT_RE.test(s)) throw new AminoError(`math/big: cannot unmarshal ${JSON.stringify(s)} into a ${what}`);
+  const neg = s.startsWith("-");
+  let digits = s.replace(/^[+-]/, "").replace(/_/g, "");
+  if (/^0[0-7]/.test(digits)) digits = `0o${digits.slice(1)}`;
+  const v = BigInt(digits);
+  return neg ? -v : v;
+}
+
+/**
+ * `gnolang.BigintValue`: an untyped integer constant, encoded in decimal.
+ * `null` is the Go zero value (a nil `*big.Int`), which Go encodes as `"<nil>"`
+ * and cannot decode.
+ */
+export const BigintValue = t.repr(
+  t.string,
+  (v: bigint | null) => (v === null ? "<nil>" : v.toString()),
+  (s): bigint | null => parseGoInt(s, "*big.Int"),
+  {
+    name: "gno.BigintValue",
+    isZero: v => v === null,
+    zero: () => null,
+  },
+);
+
+/** `gnolang.BigdecFloatPrec`: the mantissa bits of a float-form `BigdecValue`. */
+export const BIGDEC_FLOAT_PREC = 512;
+
+const BIGDEC_FLOAT_PREFIX = "f:";
+
+/**
+ * `gnolang.BigdecValue`: an untyped decimal constant. Either an exact fraction
+ * `num/den`, or a `big.Float` of 512 bits, `±mant × 2^exp`.
+ */
+export type BigdecValue
+  = | {
+    form: "rat"
+    num: bigint
+    den: bigint
+  }
+  | ({
+    form: "float"
+  } & BigFloatValue);
+
+const gcd = (a: bigint, b: bigint): bigint => {
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a < 0n ? -a : a;
+};
+
+/** `big.Rat` normal form: lowest terms, positive denominator. */
+function normRat(num: bigint, den: bigint): BigdecValue {
+  if (den === 0n) throw new AminoError("BigdecValue: division by zero");
+  if (den < 0n) [num, den] = [-num, -den];
+  const g = gcd(num, den);
+  return {
+    form: "rat",
+    num: num / g,
+    den: den / g,
+  };
+}
+
+/** `BigdecValue.MarshalAmino`: `Rat.RatString`, or `f:` and the float in Go's `%p` form. */
+export function formatBigdec(v: BigdecValue): string {
+  if (v.form === "float") return BIGDEC_FLOAT_PREFIX + formatBigFloat(v);
+  const r = normRat(v.num, v.den) as BigdecValue & {
+    form: "rat"
+  };
+  return r.den === 1n ? r.num.toString() : `${r.num}/${r.den}`;
+}
+
+/** `BigdecValue.UnmarshalAmino`. */
+export function parseBigdec(s: string): BigdecValue {
+  if (s.startsWith(BIGDEC_FLOAT_PREFIX)) {
+    return {
+      form: "float",
+      ...parseBigFloat(s.slice(BIGDEC_FLOAT_PREFIX.length), BIGDEC_FLOAT_PREC),
+    };
+  }
+  // Go only lets through the characters of Rat.RatString, then Rat.SetString:
+  // a fraction of two base 0 integers, or a decimal integer.
+  const fail = (): never => {
+    throw new AminoError(`invalid BigdecValue: ${JSON.stringify(s)}`);
+  };
+  if (!/^[0-9/-]+$/.test(s)) return fail();
+  const sep = s.indexOf("/");
+  if (sep < 0) return /^-?[0-9]+$/.test(s) ? normRat(BigInt(s), 1n) : fail();
+  const den = s.slice(sep + 1);
+  if (den.startsWith("-") || !GO_INT_RE.test(s.slice(0, sep)) || !GO_INT_RE.test(den)) return fail();
+  const d = parseGoInt(den, "*big.Rat");
+  return d === 0n ? fail() : normRat(parseGoInt(s.slice(0, sep), "*big.Rat"), d);
+}
+
+export const BigdecValue = t.repr(t.string, formatBigdec, parseBigdec, {
+  name: "gno.BigdecValue",
+  // Go's zero value holds no number at all, and encodes as "0".
+  zero: (): BigdecValue => ({
+    form: "rat",
+    num: 0n,
+    den: 1n,
+  }),
+});
+
+// ----------------------------------------
+// gnovm: ValueHash, PkgID, ObjectID
+
+/** `gnolang.HashSize`. */
+export const HASH_SIZE = 20;
+
+const isZeroBytes = (b: Uint8Array) => b.every(x => x === 0);
+
+/** Go `hex.Decode` into a `[20]byte`: fewer bytes leave the rest zero, more do not fit. */
+function parseHashlet(s: string): Uint8Array {
+  if (s.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(s)) throw new AminoError(`encoding/hex: invalid hex string ${JSON.stringify(s)}`);
+  if (s.length > HASH_SIZE * 2) throw new AminoError(`hash of ${s.length / 2} bytes exceeds ${HASH_SIZE}`);
+  const out = new Uint8Array(HASH_SIZE);
+  out.set(fromHex(s));
+  return out;
+}
+
+const hashlet = (name: string) => t.repr(t.string, (h: Uint8Array) => toHex(h), parseHashlet, {
+  name,
+  isZero: isZeroBytes,
+  zero: () => new Uint8Array(HASH_SIZE),
+});
+
+/** `gnolang.ValueHash`: a 20-byte hash, encoded in hexadecimal. */
+export const ValueHash = hashlet("gno.ValueHash");
+
+/** `gnolang.PkgID`: the 20-byte hash of a package path, encoded in hexadecimal. */
+export const PkgID = hashlet("gno.PkgID");
+
+export interface ObjectIDValue {
+  pkgID: Uint8Array
+  newTime: bigint
+}
+
+/** `ObjectID.MarshalAmino`: `<pkgID in hex>:<newTime>`. */
+export function formatObjectID(oid: ObjectIDValue): string {
+  return `${toHex(oid.pkgID)}:${oid.newTime}`;
+}
+
+/** `ObjectID.UnmarshalAmino`. The time goes through Go's `strconv.Atoi`, so it is a signed 64-bit number that wraps. */
+export function parseObjectID(s: string): ObjectIDValue {
+  const parts = s.split(":");
+  if (parts.length !== 2) throw new AminoError(`invalid ObjectID ${s}`);
+  return {
+    pkgID: parseHashlet(parts[0]),
+    newTime: BigInt.asUintN(64, parseInt64(parts[1])),
+  };
+}
+
+/** `gnolang.ObjectID`: identifies an object of a realm, encoded as a string. */
+export const ObjectID = t.repr(t.string, formatObjectID, parseObjectID, {
+  name: "gno.ObjectID",
+  isZero: oid => isZeroBytes(oid.pkgID) && oid.newTime === 0n,
+  zero: () => ({
+    pkgID: new Uint8Array(HASH_SIZE),
+    newTime: 0n,
+  }),
+});
+
+// ----------------------------------------
+// gnovm: MapList
+
+/**
+ * `gnolang.MapList`: the entries of a map in insertion order. Go keeps a linked
+ * list and encodes it as `MapListImage`, a struct holding the items; here the
+ * value is that struct. `image` is its generated schema.
+ */
+export function mapList<R extends AminoType>(image: R) {
+  type Image = Infer<R> & {
+    list: unknown[] | null
+  };
+  return t.repr(
+    image,
+    // Go builds the list with make(), so it is never nil.
+    (ml: Image) => ({
+      ...ml,
+      list: ml.list ?? [],
+    }),
+    (img) => {
+      const ml = img as Image;
+      if (ml.list?.some((item: unknown) => item === null)) throw new AminoError("MapList: nil item");
+      return ml;
+    },
+    {
+      name: "gno.MapList",
+      isZero: ml => !ml.list || ml.list.length === 0,
+    },
+  );
+}

@@ -52,6 +52,15 @@ const {
 };
 const cdc = gnoCodec();
 
+/** A copy of `v` in which every interface value, at any depth, has an alias of its type URL. */
+function aliasTypeUrls<T>(v: T): T {
+  if (Array.isArray(v)) return v.map(aliasTypeUrls) as T;
+  if (v === null || typeof v !== "object" || v instanceof Uint8Array) return v;
+  const out = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, aliasTypeUrls(x)])) as Record<string, unknown>;
+  if (typeof out.typeUrl === "string" && "value" in out) out.typeUrl = `/example.com${out.typeUrl}`;
+  return out as T;
+}
+
 describe.each(txs)("gno.land tx: $name", (c) => {
   it("round-trips binary", () => {
     const tx = cdc.unmarshal(std.Tx, fromHex(c.bin));
@@ -67,6 +76,25 @@ describe.each(txs)("gno.land tx: $name", (c) => {
 
   it("builds the sign bytes Go signs", () => {
     const tx = cdc.unmarshal(std.Tx, fromHex(c.bin));
+    const doc: SignDoc = {
+      chainID: c.chainId,
+      accountNumber: BigInt(c.accountNumber),
+      sequence: BigInt(c.sequence),
+      fee: tx.fee,
+      msgs: tx.msgs,
+      memo: tx.memo,
+    };
+    expect(utf8Decode(getSignaturePayload(cdc, doc))).toBe(c.signPayload);
+    expect(utf8Decode(getSignaturePayloadLegacy(cdc, doc))).toBe(c.signPayloadLegacy);
+  });
+
+  // Go resolves a type URL on the name after its last slash and always writes
+  // the registered one, so an alias must not reach the wire or the sign bytes.
+  it("encodes and signs aliased type URLs as the registered ones", () => {
+    const tx = aliasTypeUrls(cdc.unmarshal(std.Tx, fromHex(c.bin)));
+    expect(JSON.stringify(tx, (_, v: unknown) => (typeof v === "bigint" ? v.toString() : v))).toContain("/example.com/");
+    expect(toHex(cdc.marshal(std.Tx, tx))).toBe(c.bin);
+    expect(cdc.marshalJSON(std.Tx, tx)).toBe(c.json);
     const doc: SignDoc = {
       chainID: c.chainId,
       accountNumber: BigInt(c.accountNumber),
@@ -137,28 +165,6 @@ describe("gno helpers", () => {
       signatures: null,
       memo: "",
     })).toThrow(/not assignable to interface std.Msg/);
-  });
-
-  it("signs and encodes an aliased msg type URL as Go does", () => {
-    const c = txs.find(x => x.name === "send")!;
-    const tx = cdc.unmarshal(std.Tx, fromHex(c.bin));
-    const msgs = tx.msgs!.map(m => ({
-      ...m,
-      typeUrl: "/example.com" + m.typeUrl,
-    }));
-    expect(toHex(cdc.marshal(std.Tx, {
-      ...tx,
-      msgs,
-    }))).toBe(c.bin);
-    const doc: SignDoc = {
-      chainID: c.chainId,
-      accountNumber: BigInt(c.accountNumber),
-      sequence: BigInt(c.sequence),
-      fee: tx.fee,
-      msgs,
-      memo: tx.memo,
-    };
-    expect(utf8Decode(getSignaturePayload(cdc, doc))).toBe(c.signPayload);
   });
 
   it("parses coins like std.ParseCoins", () => {
