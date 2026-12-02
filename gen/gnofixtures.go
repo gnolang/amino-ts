@@ -16,7 +16,11 @@ import (
 
 	"github.com/gnolang/amino-ts/gen/gnotypes"
 	"github.com/gnolang/gno/gno.land/pkg/gnoland"
+	"github.com/gnolang/gno/gno.land/pkg/sdk/vm"
 	"github.com/gnolang/gno/gnovm/pkg/gnolang"
+	"github.com/gnolang/gno/tm2/pkg/amino"
+	"github.com/gnolang/gno/tm2/pkg/crypto"
+	"github.com/gnolang/gno/tm2/pkg/sdk/bank"
 	"github.com/gnolang/gno/tm2/pkg/sdk/params"
 	"github.com/gnolang/gno/tm2/pkg/std"
 )
@@ -280,6 +284,7 @@ func gnoCases() GnoFixtures {
 		}
 	}
 	fx.Decodes = append(fx.Decodes, gnoReprDecodes()...)
+	fx.Decodes = append(fx.Decodes, gnoAliasDecodes()...)
 	return fx
 }
 
@@ -366,6 +371,35 @@ func gnoReprDecodes() []Decode {
 	for _, js := range []string{`{"List":null}`, `{"List":[]}`, `{"List":[null]}`, `{"List":[{"Key":{},"Value":{}},null]}`, `{}`,
 		`{"List":[{"Key":{"N":"AQAAAAAAAAA="},"Value":{"V":{"@type":"/gno.StringValue","value":"x"}}}]}`} {
 		ds = append(ds, decodeJSON("/gno.MapList", &gnolang.MapList{}, js))
+	}
+	return ds
+}
+
+// gnoAliasDecodes are transactions whose message type URL is an alias of the
+// registered one: Go resolves it, and re-encodes and signs the registered URL.
+func gnoAliasDecodes() []Decode {
+	from := crypto.AddressFromPreimage([]byte("from"))
+	to := crypto.AddressFromPreimage([]byte("to"))
+	rest := std.Tx{Fee: std.NewFee(2_000_000, std.NewCoin("ugnot", 1_000_000)), Memo: "alias"}
+	restBz := amino.MustMarshal(rest)
+	msgs := []struct {
+		fullname string
+		msg      std.Msg
+	}{
+		{"bank.MsgSend", bank.MsgSend{FromAddress: from, ToAddress: to, Amount: std.NewCoins(std.NewCoin("ugnot", 5))}},
+		{"vm.m_call", vm.MsgCall{Caller: from, PkgPath: "gno.land/r/demo/counter", Func: "Incr", Args: []string{"1"}}},
+	}
+	var ds []Decode
+	for _, m := range msgs {
+		tx := rest
+		tx.Msgs = []std.Msg{m.msg}
+		txJSON := string(amino.MustMarshalJSON(tx))
+		for _, url := range typeURLAliases(m.fullname) {
+			bz := append(lenPrefixed(1, anyBytes(url, amino.MustMarshal(m.msg))), restBz...)
+			ds = append(ds, decodeBin("/std.Tx", &std.Tx{}, bz))
+			quoted, _ := json.Marshal(url)
+			ds = append(ds, decodeJSON("/std.Tx", &std.Tx{}, strings.Replace(txJSON, `"/`+m.fullname+`"`, string(quoted), 1)))
+		}
 	}
 	return ds
 }

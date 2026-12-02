@@ -17035,6 +17035,190 @@
    "err": "unmarshal to main.Interfaces failed after 1 bytes (insufficient bytes decoding []byte of length 13: have 12)"
   },
   {
+   "type": "Interfaces",
+   "bin": "0a170a0e2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a230a1a2f6578616d706c652e636f6d2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/example.com/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a220a196578616d706c652e636f6d2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"example.com/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a160a0d67656e2e436f6e6372657465411205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 19 bytes (unrecognized type_url \"gen.ConcreteA\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "invalid type_url \"gen.ConcreteA\": must contain at least one slash and be followed by the full name"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a180a0f2f2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"//gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a1d0a142f612f622f632f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/a/b/c/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a2a0a2168747470733a2f2f6578616d706c652e636f6d2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"https://example.com/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a2a0a21747970652e676f6f676c65617069732e636f6d2f67656e2e436f6e6372657465411205080e120179",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"type.googleapis.com/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "toBin": "0a170a0e2f67656e2e436f6e6372657465411205080e1201791a001a00",
+   "toJson": "{\"One\":{\"@type\":\"/gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a180a0f2f67656e2e436f6e6372657465412f1205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 21 bytes (unrecognized type_url \"/gen.ConcreteA/\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/gen.ConcreteA/\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a190a102f67656e2e436f6e6372657465413f781205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 22 bytes (unrecognized type_url \"/gen.ConcreteA?x\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/gen.ConcreteA?x\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name gen.ConcreteA?x"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a170a0e2f47454e2e434f4e4352455445411205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 20 bytes (unrecognized type_url \"/GEN.CONCRETEA\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/GEN.CONCRETEA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name GEN.CONCRETEA"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a180a0f2f7867656e2e436f6e6372657465411205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 21 bytes (unrecognized type_url \"/xgen.ConcreteA\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/xgen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name xgen.ConcreteA"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a180a0f2f2067656e2e436f6e6372657465411205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 21 bytes (unrecognized type_url \"/ gen.ConcreteA\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/ gen.ConcreteA\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name  gen.ConcreteA"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a1e0a152f6578616d706c652e636f6d2f67656e2e4e6f70651205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 27 bytes (unrecognized type_url \"/example.com/gen.Nope\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/example.com/gen.Nope\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name gen.Nope"
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a160a0d2f6578616d706c652e636f6d2f1205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 19 bytes (unrecognized type_url \"/example.com/\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/example.com/\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a0a0a012f1205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 7 bytes (unrecognized type_url \"/\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"/\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "Interfaces",
+   "bin": "0a090a001205080e120179",
+   "err": "unmarshal to main.Interfaces failed after 6 bytes (invalid type_url string bytes \"\")"
+  },
+  {
+   "type": "Interfaces",
+   "json": "{\"One\":{\"@type\":\"\",\"X\":\"7\",\"Y\":\"y\"},\"Many\":null,\"Arr\":[null,null],\"Anyval\":null,\"Anys\":null,\"Name\":\"\"}",
+   "err": "JSON encoding of interfaces require non-empty @type field"
+  },
+  {
    "type": "IntDef",
    "bin": "",
    "toBin": "",

@@ -37134,6 +37134,374 @@
    "json": "{\"List\":[{\"Key\":{\"N\":\"AQAAAAAAAAA=\"},\"Value\":{\"V\":{\"@type\":\"/gno.StringValue\",\"value\":\"x\"}}}]}",
    "toBin": "0a310a0a1a080100000000000000122312170a102f676e6f2e537472696e6756616c756512030a01781a080000000000000000",
    "toJson": "{\"List\":[{\"Key\":{\"N\":\"AQAAAAAAAAA=\"},\"Value\":{\"V\":{\"@type\":\"/gno.StringValue\",\"value\":\"x\"}}}]}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a790a192f6578616d706c652e636f6d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a780a186578616d706c652e636f6d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"example.com/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6c0a0c62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"bank.MsgSend\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "invalid type_url \"bank.MsgSend\": must contain at least one slash and be followed by the full name"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6e0a0e2f2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"//bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a730a132f612f622f632f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/a/b/c/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a80010a2068747470733a2f2f6578616d706c652e636f6d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"https://example.com/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a80010a20747970652e676f6f676c65617069732e636f6d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"type.googleapis.com/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a6d0a0d2f62616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6e0a0e2f62616e6b2e4d736753656e642f125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/bank.MsgSend/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/bank.MsgSend/\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6f0a0f2f62616e6b2e4d736753656e643f78125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/bank.MsgSend?x\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/bank.MsgSend?x\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name bank.MsgSend?x"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6d0a0d2f42414e4b2e4d534753454e44125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/BANK.MSGSEND\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/BANK.MSGSEND\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name BANK.MSGSEND"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6e0a0e2f7862616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/xbank.MsgSend\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/xbank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name xbank.MsgSend"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6e0a0e2f2062616e6b2e4d736753656e64125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/ bank.MsgSend\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/ bank.MsgSend\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name  bank.MsgSend"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a750a152f6578616d706c652e636f6d2f67656e2e4e6f7065125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/example.com/gen.Nope\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/gen.Nope\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name gen.Nope"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6d0a0d2f6578616d706c652e636f6d2f125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/example.com/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a610a012f125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a600a00125c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a1228673176636c3272306c6c753570633730637637656e6c7a6e7a7a326c686c327474686433726876701a063575676e6f741213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: invalid type_url string bytes \"\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"\",\"from_address\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"to_address\":\"g1vcl2r0llu5pc70cv7enlznzz2lhl2tthd3rhvp\",\"amount\":\"5ugnot\"}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "JSON encoding of interfaces require non-empty @type field"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a660a162f6578616d706c652e636f6d2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a650a156578616d706c652e636f6d2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"example.com/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a590a09766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"vm.m_call\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "invalid type_url \"vm.m_call\": must contain at least one slash and be followed by the full name"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5b0a0b2f2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"//vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a600a102f612f622f632f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/a/b/c/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6d0a1d68747470733a2f2f6578616d706c652e636f6d2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"https://example.com/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a6d0a1d747970652e676f6f676c65617069732e636f6d2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"type.googleapis.com/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "toBin": "0a5a0a0a2f766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "toJson": "{\"msg\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5b0a0b2f766d2e6d5f63616c6c2f124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/vm.m_call/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/vm.m_call/\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5c0a0c2f766d2e6d5f63616c6c3f78124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/vm.m_call?x\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/vm.m_call?x\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name vm.m_call?x"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5a0a0a2f564d2e4d5f43414c4c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/VM.M_CALL\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/VM.M_CALL\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name VM.M_CALL"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5b0a0b2f78766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/xvm.m_call\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/xvm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name xvm.m_call"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5b0a0b2f20766d2e6d5f63616c6c124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/ vm.m_call\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/ vm.m_call\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name  vm.m_call"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a650a152f6578616d706c652e636f6d2f67656e2e4e6f7065124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/example.com/gen.Nope\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/gen.Nope\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name gen.Nope"
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a5d0a0d2f6578616d706c652e636f6d2f124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/example.com/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/example.com/\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a510a012f124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: unrecognized type_url \"/\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"/\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "amino: unrecognized concrete type full name "
+  },
+  {
+   "type": "/std.Tx",
+   "bin": "0a500a00124c0a286731776b7a68353376666e787a6d756e7a646a7330667064346e6a6d74766a326a76656a3579377a2217676e6f2e6c616e642f722f64656d6f2f636f756e7465722a04496e63723201311213088092f401120c3130303030303075676e6f742205616c696173",
+   "err": "UnmarshalAnyBinary2: invalid type_url string bytes \"\""
+  },
+  {
+   "type": "/std.Tx",
+   "json": "{\"msg\":[{\"@type\":\"\",\"caller\":\"g1wkzh53vfnxzmunzdjs0fpd4njmtvj2jvej5y7z\",\"send\":\"\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/counter\",\"func\":\"Incr\",\"args\":[\"1\"]}],\"fee\":{\"gas_wanted\":\"2000000\",\"gas_fee\":\"1000000ugnot\"},\"signatures\":null,\"memo\":\"alias\"}",
+   "err": "JSON encoding of interfaces require non-empty @type field"
   }
  ]
 }
