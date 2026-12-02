@@ -1,5 +1,17 @@
 # @gnolang/amino-ts
 
+## 0.4.0
+
+### Minor Changes
+
+- [#8](https://github.com/gnolang/amino-ts/pull/8) [`2671224`](https://github.com/gnolang/amino-ts/commit/26712244336c966bd7adc59a1b05f5cc91acbac9) Thanks [@clockworkgr](https://github.com/clockworkgr)! - Add the gnovm types (`gnovm/pkg/gnolang`) under the `gno` namespace of `@gnolang/amino-ts/gno`: typed values, the object, map, struct, function and package values a realm stores, types, and AST nodes, all registered by `gnoCodec()` under their `/gno.*` type URLs. `BigintValue`, `BigdecValue`, `ObjectID`, `ValueHash`, `PkgID` and `MapList` decode and encode through the same string forms as Go.
+
+- [#8](https://github.com/gnolang/amino-ts/pull/8) [`2671224`](https://github.com/gnolang/amino-ts/commit/26712244336c966bd7adc59a1b05f5cc91acbac9) Thanks [@clockworkgr](https://github.com/clockworkgr)! - Add `vm.MsgRun.maxSend` (`max_send`) and register `std.QueryTimeoutError`, matching gnolang/gno#6504. Regenerate schemas and fixtures against gno v1.8.0.
+
+### Patch Changes
+
+- [#7](https://github.com/gnolang/amino-ts/pull/7) [`2c5729d`](https://github.com/gnolang/amino-ts/commit/2c5729d1a4f0de4e706cb13311743fb474329304) Thanks [@notJoon](https://github.com/notJoon)! - Encode an interface value with its registered type URL instead of the one it was given, as go-amino does. An alias such as `/example.com/bank.Send` used to reach the wire and make nodes reject the tx.
+
 ## 0.3.0
 
 ### Minor Changes
