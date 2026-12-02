@@ -4,6 +4,7 @@ import (
 	"encoding/hex"
 
 	"github.com/gnolang/gno/gno.land/pkg/sdk/vm"
+	"github.com/gnolang/gno/gnovm/pkg/gnolang"
 	"github.com/gnolang/gno/tm2/pkg/amino"
 	"github.com/gnolang/gno/tm2/pkg/crypto"
 	"github.com/gnolang/gno/tm2/pkg/crypto/secp256k1"
@@ -81,6 +82,21 @@ func txCases() []TxCase {
 			}, MaxSend: std.NewCoins(std.NewCoin("ugnot", 1000))}},
 			Fee: fee,
 		}, 3, 11},
+		// gnokey sets the package type, a gnovm type held in an interface field.
+		{"addpkg-typed", std.Tx{
+			Msgs: []std.Msg{vm.MsgAddPackage{Creator: caller, Package: &std.MemPackage{
+				Name: pkg.Name, Path: pkg.Path, Files: pkg.Files, Type: gnolang.MPUserAll,
+			}, MaxDeposit: std.NewCoins(std.NewCoin("ugnot", 5_000_000))}},
+			Fee: fee,
+		}, 3, 12},
+		{"run-typed", std.Tx{
+			Msgs: []std.Msg{vm.MsgRun{Caller: caller, Package: &std.MemPackage{
+				Name: "main", Path: "gno.land/e/" + caller.String() + "/run",
+				Files: []*std.MemFile{{Name: "main.gno", Body: "package main\n\nfunc main() { println(\"hi\") }\n"}},
+				Type:  gnolang.MPUserProd,
+			}}},
+			Fee: fee,
+		}, 3, 13},
 		{"multi-msg", std.Tx{
 			Msgs: []std.Msg{
 				bank.MsgSend{FromAddress: caller, ToAddress: other, Amount: std.NewCoins(std.NewCoin("atom", 3), std.NewCoin("ugnot", 2))},
