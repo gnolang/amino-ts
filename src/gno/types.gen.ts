@@ -1024,7 +1024,7 @@ const gno_StaticBlock = t.struct("gno.StaticBlock", {
   names: t.field(t.slice(t.string), { json: "Names" }),
   nameSources: t.field(t.slice(gno_NameSource), { json: "NameSources" }),
   heapItems: t.field(t.slice(t.bool), { json: "HeapItems" }),
-  unassignableNames: t.field(t.slice(t.string), { json: "UnassignableNames" }),
+  _reserved8: t.reserved(),
   consts: t.field(t.slice(t.string), { json: "Consts" }),
   _reserved10: t.reserved(),
   parent: t.field(gno_BlockNode, { json: "Parent" }),
